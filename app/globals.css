@@ -430,23 +430,6 @@ dialog input {
   padding-inline: 3px;
   font-size: 0.85rem;
 }
-.advanced-optics {
-  margin-top: 14px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-}
-.advanced-optics summary {
-  cursor: pointer;
-  color: var(--accent);
-  font-size: 0.9rem;
-}
-.advanced-optics[open] summary {
-  margin-bottom: 10px;
-}
-.settings .advanced-help {
-  font-size: 0.82rem;
-}
 .optics select {
   width: 130px !important;
 }

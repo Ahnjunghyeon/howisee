@@ -19,31 +19,31 @@ export default function VisionSettings() {
             원시
           </button>
           <button data-mode="color" aria-pressed="false">
-            색각 차이
+            색맹 체험
           </button>
         </div>
       </div>
       <div className="settings">
         <label id="colorOptions" hidden>
-          색각 유형
+          색맹 유형
           <select id="colorType">
-            <option value="protan">적색 계열 (Protan)</option>
-            <option value="deutan">녹색 계열 (Deutan)</option>
-            <option value="tritan">청황 계열 (Tritan)</option>
-            <option value="mono">색 정보 없음 (회색조)</option>
+            <option value="protan">적색맹 (Protanopia)</option>
+            <option value="deutan">녹색맹 (Deuteranopia)</option>
+            <option value="tritan">청색맹 (Tritanopia)</option>
+            <option value="mono">회색조 (색 정보 없음)</option>
           </select>
         </label>
         <label htmlFor="alleyPower" id="alleyPowerRow" hidden>
-          골목의 근시 예시
-          <select id="alleyPower">
-            <option value="manual">직접 흐림 조절</option>
+          렌즈 밖 안경 도수
+          <select id="alleyPower" defaultValue="-4">
             <option value="-1">−1.00도(D)</option>
             <option value="-3">−3.00도(D)</option>
+            <option value="-4">−4.00도(D)</option>
             <option value="-6">−6.00도(D)</option>
           </select>
         </label>
         <label htmlFor="intensity" id="intensityRow" className="slider-label">
-          <span id="intensityLabel">흐림 강도</span>
+          <span id="intensityLabel">색 변화 강도</span>
           <output id="strength" htmlFor="intensity">
             65%
           </output>
@@ -100,49 +100,28 @@ export default function VisionSettings() {
                 defaultValue="-1"
               />
             </label>
-          <details className="advanced-optics" id="advancedOptics">
-            <summary>도수로 직접 설정</summary>
-            <p id="prescriptionHelp">
-              근시 도수를 입력하면 도수 예시를 바꿀 수 있어요.
-            </p>
-            <label htmlFor="cylinder" id="cylinderRow">
-              난시 도수 (CYL)
-              <input
-                type="number"
-                id="cylinder"
-                min="-6"
-                max="0"
-                step=".25"
-                defaultValue="-1.5"
-              />
-            </label>
-            <label htmlFor="angle" id="angleOptions">
-              난시 방향 (AXIS, °)
-              <input
-                type="number"
-                id="angle"
-                min="0"
-                max="180"
-                step="1"
-                defaultValue="30"
-              />
-            </label>
-            <label htmlFor="reserve">
-              초점 조절 여유
-              <input
-                type="number"
-                id="reserve"
-                min="0"
-                max="10"
-                step=".25"
-                defaultValue="4"
-              />
-            </label>
-            <p className="advanced-help">
-              초점 조절 여유는 눈이 가까운 곳에 초점을 맞출 수 있는 범위입니다.
-              모르면 기본값으로 체험해 보세요.
-            </p>
-          </details>
+          <label htmlFor="cylinder" id="cylinderRow">
+            난시 도수 (CYL)
+            <input
+              type="number"
+              id="cylinder"
+              min="-6"
+              max="0"
+              step=".25"
+              defaultValue="-1.5"
+            />
+          </label>
+          <label htmlFor="angle" id="angleOptions">
+            난시 방향 (AXIS, °)
+            <input
+              type="number"
+              id="angle"
+              min="0"
+              max="180"
+              step="1"
+              defaultValue="30"
+            />
+          </label>
         </div>
         <p id="instruction"></p>
         <div id="regionTools" className="region-tools" hidden>
