@@ -47,7 +47,7 @@ export default function VisionExperience() {
         </header>
         <nav className="sources" aria-label="장면 선택">
           <button id="night" aria-pressed="true">
-            서울 세종대로 · 제네시스
+            서울 세종대로
           </button>
           <button id="alley" aria-pressed="false">
             골목 안경 체험
@@ -58,20 +58,30 @@ export default function VisionExperience() {
           내 사진이나 영상을 열면 현재 장면이 바뀝니다. 파일을 화면 위에 놓아도
           됩니다.
         </p>
+        <p className="vision-notice" id="visionNotice">
+          체험용 시뮬레이션입니다. 같은 도수나 색각 유형이어도 실제로 보이는
+          흐림과 색은 사람마다 다를 수 있습니다.
+        </p>
         <div className="layout">
           <VisionStage />
           <VisionSettings />
         </div>
         <footer>
-          단순 광학 모델로 만든 시야 체험입니다. 수치는 체험용 가정이며 실제
-          시야는 사람마다 다릅니다. 선택한 사진과 동영상은 이 탭에서만 임시
-          처리합니다.{" "}
+          선택한 사진과 동영상은 이 탭에서만 임시 처리합니다.{" "}
           <a
             href="https://lume.ufrgs.br/handle/10183/27630"
             target="_blank"
             rel="noopener noreferrer"
           >
-            색각 변환 모델 출처
+            적색맹·녹색맹 모델 (Machado)
+          </a>
+          {" · "}
+          <a
+            href="https://pubmed.ncbi.nlm.nih.gov/9316278/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            청색맹 모델 (Brettel)
           </a>
         </footer>
       </main>
@@ -99,6 +109,43 @@ export default function VisionExperience() {
           colorInterpolationFilters="linearRGB"
         >
           <feColorMatrix id="matrix" type="matrix" />
+        </filter>
+        <filter
+          id="tritanFilter"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+          colorInterpolationFilters="linearRGB"
+        >
+          <feColorMatrix
+            in="SourceGraphic"
+            type="matrix"
+            result="planeSide"
+            values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  7.92482 -5.66475 -2.26007 0 0.5"
+          />
+          <feComponentTransfer in="planeSide" result="planeMask">
+            <feFuncA type="discrete" tableValues="0 1" />
+          </feComponentTransfer>
+          <feColorMatrix
+            id="tritanA"
+            in="SourceGraphic"
+            type="matrix"
+            result="firstProjection"
+          />
+          <feComposite
+            in="firstProjection"
+            in2="planeMask"
+            operator="in"
+            result="firstPlane"
+          />
+          <feColorMatrix
+            id="tritanB"
+            in="SourceGraphic"
+            type="matrix"
+            result="secondProjection"
+          />
+          <feComposite in="firstPlane" in2="secondProjection" operator="over" />
         </filter>
       </svg>
     </>

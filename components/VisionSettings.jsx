@@ -1,6 +1,6 @@
 export default function VisionSettings() {
   return (
-    <aside aria-label="시야 효과 설정">
+    <aside aria-label="시야 효과 설정" aria-describedby="visionNotice">
       <div id="lab">
         <h2>어떻게 보이나요?</h2>
         <div
@@ -33,6 +33,10 @@ export default function VisionSettings() {
             <option value="mono">회색조 (색 정보 없음)</option>
           </select>
         </label>
+        <p id="colorLimit" className="color-limit" hidden>
+          100%는 선택한 유형의 모델 예시입니다. 중간 값은 원본을 섞은
+          화면입니다.
+        </p>
         <label htmlFor="alleyPower" id="alleyPowerRow" hidden>
           렌즈 밖 안경 도수
           <select id="alleyPower" defaultValue="-4">
@@ -43,7 +47,7 @@ export default function VisionSettings() {
           </select>
         </label>
         <label htmlFor="intensity" id="intensityRow" className="slider-label">
-          <span id="intensityLabel">색 변화 강도</span>
+          <span id="intensityLabel">원본과 색 효과 섞기</span>
           <output id="strength" htmlFor="intensity">
             65%
           </output>
@@ -89,17 +93,17 @@ export default function VisionSettings() {
             </select>
           </label>
 
-            <label htmlFor="sphere">
-              <span id="sphereLabel">안경 도수</span>
-              <input
-                type="number"
-                id="sphere"
-                min="-12"
-                max="8"
-                step=".25"
-                defaultValue="-1"
-              />
-            </label>
+          <label htmlFor="sphere">
+            <span id="sphereLabel">안경 도수</span>
+            <input
+              type="number"
+              id="sphere"
+              min="-12"
+              max="8"
+              step=".25"
+              defaultValue="-1"
+            />
+          </label>
           <label htmlFor="cylinder" id="cylinderRow">
             난시 도수 (CYL)
             <input
