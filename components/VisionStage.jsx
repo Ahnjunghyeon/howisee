@@ -1,22 +1,61 @@
+import {
+  MapPin,
+  ScanEye,
+  ZoomIn,
+  ChevronDown,
+  ChevronsLeftRight,
+} from "lucide-react";
+
 export default function VisionStage() {
   return (
     <section className="media" aria-label="화면 비교">
-      <div
-        id="comparison"
-        className="row comparison-controls"
-        role="group"
-        aria-label="비교 화면 보기"
-        hidden
-      >
-        <button type="button" data-view="original" aria-pressed="false">
-          원본만
-        </button>
-        <button type="button" data-view="split" aria-pressed="true">
-          나눠 보기
-        </button>
-        <button type="button" data-view="effect" aria-pressed="false">
-          효과만
-        </button>
+      <div className="viewer-menu">
+        <label className="viewer-field">
+          <span className="field-label">
+            <MapPin size={15} aria-hidden="true" />
+            장면
+          </span>
+          <span className="select-shell">
+            <select id="sceneSelect" defaultValue="night">
+              <option value="night">서울 세종대로</option>
+              <option value="alley">골목 안경 체험</option>
+              <option id="localScene" value="local" hidden>
+                내 사진·영상
+              </option>
+            </select>
+            <ChevronDown size={15} aria-hidden="true" />
+          </span>
+        </label>
+        <label className="viewer-field" id="lab">
+          <span className="field-label"><ScanEye size={15} aria-hidden="true" /> 효과</span>
+          <span className="select-shell">
+            <select id="modes" defaultValue="myopia">
+              <option value="myopia">근시</option>
+              <option value="astigmatism">난시</option>
+              <option value="hyperopia">원시</option>
+              <option value="color">색맹 체험</option>
+            </select>
+          </span>
+        </label>
+        <label className="viewer-field" id="detailField">
+          <span className="field-label">
+            <ZoomIn size={15} aria-hidden="true" />
+            확대
+          </span>
+          <span className="select-shell">
+            <select id="detailViews" defaultValue="overview">
+              <option value="overview">전체</option>
+              <option value="front">앞차</option>
+              <option value="mirror">룸미러</option>
+              <option value="sign">표지판</option>
+              <option value="navigation">내비게이션</option>
+              <option value="center" hidden>
+                가운데 확대
+              </option>
+            </select>
+            <ChevronDown size={15} aria-hidden="true" />
+          </span>
+        </label>
       </div>
       <div id="stage" className="stage" aria-busy="false">
         <canvas id="raw" aria-label="비교할 장면"></canvas>
@@ -44,7 +83,9 @@ export default function VisionStage() {
           aria-label="원본과 효과의 경계 위치"
         />
         <div id="divider" className="divider" aria-hidden="true">
-          <span>‹ ›</span>
+          <span className="divider-handle">
+            <ChevronsLeftRight size={20} aria-hidden="true" />
+          </span>
         </div>
         <span id="stageHint" className="hint" hidden></span>
       </div>
@@ -60,12 +101,6 @@ export default function VisionStage() {
           aria-label="동영상 재생 위치"
         />
         <output id="time"></output>
-      </div>
-      <div className="caption">
-        <span id="caption">
-          앞차의 브레이크등, 룸미러 속 뒤차, 대시보드 내비를 비교해 보세요.
-        </span>
-        <span id="status" role="status"></span>
       </div>
     </section>
   );
